@@ -46,3 +46,18 @@ python emb_analysis.py <leuven_en_dir> out_emb \
   bge:<dir>/bge-small-en-v1.5-q8.onnx:<dir>/bge-small-en-v1.5-tokenizer.json:cls
 python figures_en.py out      # engelska figurer till manuskriptet
 ```
+
+## Robusthetskontroller efter granskning (common_space.py)
+Svar på Gärdenfors & Osta-Vélez kommentarer (nov 2026):
+1. **En gemensam rymd och en universell prototyp** för djur och artefakter: alla 295 domänexemplar
+   på unionen av båda egenskapslistorna (2 024 egenskaper, de 35 gemensamma slås ihop). Saknade
+   korsdomänceller fylls med 0 eller med egenskapens observerade medelvärde. C_X beräknas kring
+   domänmedelvärdet, ett globalt medelvärde och ett balanserat globalt medelvärde, med tre
+   salience-scheman (18 varianter).
+2. **Allmänna objektegenskaper** (storlek, form, vikt, färg, textur): C_X på 75 nyckelordsvalda
+   objektegenskaper och på de 35 egenskaper som bedömts i båda domänerna.
+```
+python common_space.py <leuven_en_dir> common_space_results
+```
+Utdata: `common_space_results/common_space_point1.csv`, `..._point1_categories.csv`,
+`..._point2.csv`, `common_space.json`.
